@@ -48,6 +48,7 @@ This will return the body in HTML, however there will be no links in the HTML. T
 ```erb
   <%= @post.rendered_body %> <!-- Render the post's body without links in the HTML document -->
 ```
+***
 #### Render multiple fields with Redcarpet's default renderer, and provide options for the default renderer.
 ```ruby
   class Post < ApplicationRecord
