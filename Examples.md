@@ -59,6 +59,18 @@ This will generate two methods that generate the rendered body and intro, howeve
 ```
 This will generate a method to render the body and intro, and that method will call the default Redcarpet renderer with the options specified. Get the rendered content as you normally would.
 ***
+#### Access the rendered field with a different name than `rendered_field`.
+```ruby
+  class Post < ApplicationRecord
+    redcarpetable :body, as: ["cool_body", "rendered_body"]
+  end
+```
+This will allow you to get the rendered body like this:
+```ruby
+  somepost.cool_body # Returns the rendered body because you specified cool_body in the as array
+  somepost.rendered_body # Returns the rendered body because you specified rendered_body in the as array
+```
+***
 #### Render multiple fields in your model, with a different prefix than `rendered_`
 ```ruby
   class Post < ApplicationRecord
