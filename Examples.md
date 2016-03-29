@@ -40,14 +40,7 @@ To get the HTML for these fields in a view, do this:
     redcarpetable :body, render_opts: {no_links: true}
   end
 ```
-By adding this code to your model, the body field can now accept markdown, but will not render links. To get the rendered body, use this code:
-```ruby
-  somepost.rendered_body # Render the post's body without links
-```
-This will return the body in HTML, however there will be no links in the HTML. The same thing will happen when the body of a post is rendered in a view. To render the body in a view, do this as you normally would:
-```erb
-  <%= @post.rendered_body %> <!-- Render the post's body without links in the HTML document -->
-```
+By adding this code to your model, the body field can now accept markdown, but will not render links. Access the rendered markdown as you normally would.
 ***
 #### Render multiple fields with Redcarpet's default renderer, and provide options for the default renderer.
 ```ruby
@@ -55,16 +48,7 @@ This will return the body in HTML, however there will be no links in the HTML. T
      redcarpetable :body, :intro, render_opts: {no_links: true}
   end
 ```
-This will generate two methods that generate the rendered body and intro, however they will not render links. To call these methods, do this:
-```ruby
-  somepost.rendered_body # Returns the rendered body without links
-  somepost.rendered_intro # Returns the rendered intro without links
-```
-In a view, do this:
-```erb
-  <%= @post.body %> <!-- Render the post's body in the HTML document -->
-  <%= @post.rendered_intro %> <!-- Render the post's intro in the HTML document ->
-```
+This will generate two methods that generate the rendered body and intro, however they will not render links. You can get the rendered markdown as you normally would.
 ***
 #### Render multiple fields in a model with Redcarpet's default renderer, and provide different options to the default renderer for each field.
 ```ruby
@@ -73,13 +57,22 @@ In a view, do this:
     redcarpetable :intro, render_opts: {generate_toc_data: false}
   end
 ```
-This will generate a method to render the body and intro, and that method will call the default Redcarpet renderer with the options specified. To get the rendered content, do this:
+This will generate a method to render the body and intro, and that method will call the default Redcarpet renderer with the options specified. Get the rendered content as you normally would.
+***
+#### Render a field in a model with your own Redcarpet renderer.
 ```ruby
-  somepost.rendered_body # Returns the rendered body without links
-  somepost.rendered_intro # Returns the rendered intro without the table of contents data
+    class Post < ApplicationRecord
+        redcarpetable :body, renderer: :blog_renderer
+    end
 ```
-In a view, to render the content of a field, do this:
-```erb
-  <%= @post.rendered_body %> <!-- Render the post's body in the HTML document -->
-  <%= @post.rendered_intro %> <!-- Render the post's intro in the HTML document -->
+To use the `blog_renderer`, you'll have to [generate a new renderer](https://github.com). Once that renderer has been generated, edit the renderer in `app/redcarpet_renderers/blog_renderer.rb`. Here you can add all of your methods for rendering markdown with Redcarpet. You can access the custom rendered markdown as you normally would.
+***
+#### Render multiple fields in a model with your own Redcarpet renderer.
+```ruby
+    class Post < ApplicationRecord
+        redcarpetable :body, :intro, renderer: :blog_renderer
+    end
 ```
+Just like in the above example, you'll have to generate and edit the renderer. Once you have done that, you can access the markdown that was rendered with your custom renderer as you would normally.
+***
+The options that were shown above can be mixed and matched, so you could, for example use a custom renderer for the `body` field and then use the `as` option to access the rendered body with `somepost.html_body`.
