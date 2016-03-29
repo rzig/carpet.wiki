@@ -65,7 +65,7 @@ This will generate a method to render the body and intro, and that method will c
         redcarpetable :body, renderer: :blog_renderer
     end
 ```
-To use the `blog_renderer`, you'll have to [generate a new renderer](https://github.com). Once that renderer has been generated, edit the renderer in `app/redcarpet_renderers/blog_renderer.rb`. Here you can add all of your methods for rendering markdown with Redcarpet. You can access the custom rendered markdown as you normally would.
+To use the `blog_renderer`, you'll have to [generate a new renderer](https://github.com/railsrocks/carpet/wiki/Generate-a-Custom-Renderer). Once that renderer has been generated, edit the renderer in `app/redcarpet_renderers/blog_renderer.rb`. Here you can add all of your methods for rendering markdown with Redcarpet. You can access the custom rendered markdown as you normally would.
 ***
 #### Render multiple fields in a model with your own Redcarpet renderer.
 ```ruby
