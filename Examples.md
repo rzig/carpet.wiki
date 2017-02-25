@@ -31,7 +31,7 @@ When this line is added to the model, it creates a method to show the rendered m
 To get the HTML for these fields in a view, do this:
 ```erb
   <%= @post.rendered_body %> <!-- Render the post's body in the HTML document -->
-  <%= @post.rendered_intro %> <!-- Render the post's into in the HTML document -->
+  <%= @post.rendered_intro %> <!-- Render the post's intro in the HTML document -->
 ```
 ***
 #### Render a field with Redcarpet's default renderer, and provide options for the default renderer.
@@ -96,7 +96,7 @@ In a view, access it like this:
         redcarpetable :body, renderer: :blog_renderer
     end
 ```
-To use the `blog_renderer`, you'll have to [generate a new renderer](https://github.com/railsrocks/carpet/wiki/Generate-a-Custom-Renderer). Once that renderer has been generated, edit the renderer in `app/redcarpet_renderers/blog_renderer.rb`. Here you can add all of your methods for rendering markdown with Redcarpet. You can access the custom rendered markdown as you normally would.
+To use the `blog_renderer`, you'll have to [generate a new renderer](https://github.com/rzig/carpet/wiki/Generate-a-Custom-Renderer). Once that renderer has been generated, edit the renderer in `app/redcarpet_renderers/blog_renderer.rb`. Here you can add all of your methods for rendering markdown with Redcarpet. You can access the custom rendered markdown as you normally would.
 ***
 #### Render multiple fields in a model with your own Redcarpet renderer.
 ```ruby
